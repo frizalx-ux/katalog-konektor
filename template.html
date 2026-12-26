@@ -1,0 +1,293 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Katalog Konektor Agent, fx-studio</title><meta name="description" content="55 konektor yang prompt-nya sudah ditinjau untuk Muse dan platform agent lain: marketplace Indonesia, WhatsApp, pembayaran, database, model AI. Pilih mode, salin prompt, tempel ke agent kamu.">
+<link rel="canonical" href="https://konektor.fx-studio.web.id/"><meta property="og:title" content="Katalog Konektor Agent, fx-studio"><meta property="og:description" content="Pilih layanan dan mode Muse atau platform lain, salin prompt setup yang sudah ditinjau, tempel ke agent kamu."><meta property="og:type" content="website"><meta property="og:locale" content="id_ID"><meta property="og:url" content="https://konektor.fx-studio.web.id/"><meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--font-display:'Fredoka','Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:#F5F3EE;color:#111110;font-family:var(--font-body);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;font-synthesis:none;-webkit-text-size-adjust:100%}
+:focus-visible{outline:2px solid #C2410C;outline-offset:2px}
+header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid #111110;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
+.logo{font-family:var(--font-display);font-weight:600;font-size:17px;letter-spacing:-.01em}.logo span{color:#C2410C}
+.count{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#666560}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 56px}
+.hero{padding:22px 0 14px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.hero h1{font-family:var(--font-display);font-weight:600;text-wrap:balance;font-size:clamp(26px,4vw,40px);line-height:1.15;margin:0;letter-spacing:-.01em}
+.hero h1 em{font-style:normal;color:#C2410C}
+.hero p{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:#3d3c38;max-width:560px}
+.modeRow{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.modeRow span{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#666560}
+.seg{display:inline-flex;border:1.5px solid #111110;border-radius:999px;background:#fff;padding:3px;gap:3px}
+.seg button{min-height:40px;border:0;border-radius:999px;background:transparent;font-family:inherit;font-weight:700;font-size:13.5px;padding:0 16px;cursor:pointer;color:#111110}
+.seg button.on{background:#C2410C;color:#fff}
+.tabs{display:flex;gap:7px;margin:14px 0 10px}
+.tabs button{min-height:42px;border:1.5px solid #111110;border-radius:999px;background:#fff;font-family:inherit;font-weight:700;font-size:13.5px;padding:0 16px;cursor:pointer}
+.tabs button.on{background:#111110;color:#fff}
+.drawer .seg{margin-top:4px}
+.heroNote{flex:0 0 auto;background:#FAF7F2;border:1.5px solid #DDD9D0;border-radius:12px;padding:10px 14px;font-size:13px;line-height:1.5;max-width:320px}
+.bar{position:sticky;top:54px;z-index:15;background:#F5F3EE;padding:10px 0}
+.barToggle{display:none}
+.searchrow{display:flex;gap:8px}
+.search{flex:1;min-width:0;min-height:48px;border:2px solid #111110;border-radius:12px;padding:0 16px;font-size:16px;font-family:inherit;background:#fff}
+select{min-height:48px;border:1.5px solid #111110;border-radius:12px;padding:0 12px;font-family:inherit;background:#fff;font-size:14px}
+.filters{display:flex;flex-wrap:wrap;gap:7px;margin-top:9px}
+.pill{min-height:38px;padding:7px 13px;border:1.5px solid #111110;border-radius:999px;background:#fff;font-family:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.pill.on{background:#C2410C;color:#fff;border-color:#C2410C}
+.pill[data-cat]:not([data-cat='Semua']).on{background:var(--cat-tint);color:var(--cat-ink);border-color:var(--cat-ink)}
+.showing{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#666560;margin:10px 2px 0}
+.grid{display:grid;grid-template-columns:1fr;gap:9px;margin-top:10px}
+@media(min-width:760px){.grid{grid-template-columns:1fr 1fr}}
+.rowItem{min-width:0;background:#fff;border:1.5px solid #111110;border-left:5px solid var(--cat-ink,#111110);border-radius:14px;padding:11px 12px;display:flex;align-items:center;gap:12px;cursor:pointer;transition:transform .14s,box-shadow .14s;min-height:70px}
+.rowItem:hover{transform:translateY(-2px);box-shadow:4px 4px 0 #111110}
+.mono{flex:0 0 42px;width:42px;height:42px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-weight:700;font-size:14px;color:var(--cat-ink,#111110);background:var(--cat-tint,#EAE5DE);border:1.5px solid var(--cat-ink,#111110)}
+.mid{flex:1;min-width:0;overflow:hidden}
+.mid h3{margin:0;font-size:15.5px;line-height:1.25;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.detail{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:left;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.mid p{margin:2px 0 0;font-size:13px;line-height:1.35;color:#3d3c38;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{margin-top:3px;font-family:var(--font-mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.02em;color:#666560;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta b{color:var(--cat-ink,#C2410C)}
+.copy{flex:0 0 auto;min-height:44px;min-width:44px;border:1.5px solid #111110;border-radius:11px;background:#fff;color:#111110;font-family:inherit;font-weight:700;font-size:13px;padding:0 13px;cursor:pointer}
+.copy:hover{background:#C2410C;border-color:#C2410C;color:#fff}
+.copy:active{transform:scale(.97)}
+.empty{background:#fff;border:1.5px dashed #111110;border-radius:14px;padding:28px;text-align:center;font-size:15px;grid-column:1/-1}
+.empty button{margin-top:14px;min-height:44px;border:0;border-radius:11px;background:#C2410C;color:#fff;font-family:inherit;font-weight:700;padding:0 18px;cursor:pointer}
+.how{margin-top:44px}
+.how h2{font-family:var(--font-display);font-weight:600;letter-spacing:-.01em;font-size:24px;margin:0 0 6px}
+.how>p{margin:0 0 16px;color:#3d3c38;font-size:14.5px;line-height:1.55;max-width:640px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.step{background:#fff;border:1.5px solid #111110;border-radius:14px;padding:16px}
+.step b{font-family:var(--font-mono);color:#C2410C;font-size:12px;letter-spacing:.05em}
+.step h3{margin:8px 0 4px;font-size:16px}.step p{margin:0;font-size:14px;line-height:1.55;color:#3d3c38}
+.drawer{position:fixed;z-index:31;margin:0;border:0;color:inherit;background:#fff;inset:auto 0 0;width:100%;max-width:none;max-height:90dvh;overflow:auto;overscroll-behavior:contain;border-radius:18px 18px 0 0;padding:22px 20px calc(28px + env(safe-area-inset-bottom))}
+.drawer::backdrop{background:rgba(17,17,16,.5)}
+html:has(.drawer[open]){overflow:hidden}
+@media(min-width:800px){.drawer{left:auto;top:0;bottom:0;width:460px;max-height:none;height:100dvh;border-radius:0}}
+.drawer .dhead{display:flex;gap:14px;align-items:center}
+.drawer .mono{flex-basis:52px;width:52px;height:52px;font-size:17px;border-radius:14px}
+.drawer h2{font-family:var(--font-display);font-weight:600;letter-spacing:-.01em;margin:0;font-size:24px;line-height:1.15}
+.drawer .dcat{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--cat-ink,#C2410C);font-weight:700}
+.drawer .ddesc{font-size:15px;line-height:1.55;color:#3d3c38}
+.drow{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid #DDD9D0;font-size:14px;line-height:1.5}
+.drow b{flex:0 0 132px;font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#666560;padding-top:2px}
+.drow span{word-break:break-word}
+pre{background:#EAE5DE;border-radius:12px;padding:14px;white-space:pre-wrap;font-family:var(--font-mono);font-size:12.5px;line-height:1.6;max-height:260px;overflow:auto}
+.dcopy{position:sticky;bottom:0;width:100%;min-height:54px;border:0;border-radius:12px;background:#C2410C;color:#fff;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit}
+.close{float:right;border:1.5px solid #111110;background:#fff;border-radius:999px;min-width:44px;min-height:44px;font-size:17px;cursor:pointer}
+footer{border-top:2px solid #111110;margin-top:44px;padding:22px 0 8px;font-size:13.5px;color:#3d3c38;line-height:1.6}
+a{color:#C2410C}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:640px){
+header{position:static;height:50px;padding:0 14px}
+.logo{font-size:15px;white-space:nowrap}.count{font-size:10px;white-space:nowrap}
+.hero{padding:16px 0 10px;display:block}
+.hero h1{font-size:25px}.hero p{font-size:13.5px;margin-top:6px}
+.modeRow{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.modeRow span{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#666560}
+.seg{display:inline-flex;border:1.5px solid #111110;border-radius:999px;background:#fff;padding:3px;gap:3px}
+.seg button{min-height:40px;border:0;border-radius:999px;background:transparent;font-family:inherit;font-weight:700;font-size:13.5px;padding:0 16px;cursor:pointer;color:#111110}
+.seg button.on{background:#C2410C;color:#fff}
+.tabs{display:flex;gap:7px;margin:14px 0 10px}
+.tabs button{min-height:42px;border:1.5px solid #111110;border-radius:999px;background:#fff;font-family:inherit;font-weight:700;font-size:13.5px;padding:0 16px;cursor:pointer}
+.tabs button.on{background:#111110;color:#fff}
+.drawer .seg{margin-top:4px}
+.heroNote{display:none}
+.bar{top:0;margin:0 -16px;padding:8px 16px;border-bottom:1.5px solid #DDD9D0}
+.barToggle{display:flex;width:100%;min-height:46px;align-items:center;justify-content:space-between;gap:10px;border:2px solid #111110;border-radius:12px;background:#fff;padding:0 14px;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.barToggle>span:first-child{white-space:nowrap}.barToggle .state{font-family:var(--font-mono);font-size:10.5px;font-weight:500;color:#666560;text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.barToggle .chev{transition:transform .2s}.bar.open .barToggle .chev{transform:rotate(180deg)}
+.barPanel{display:none}.bar.open .barPanel{display:block;margin-top:10px}
+.search{min-height:46px;padding:0 13px}
+.searchrow select{min-height:46px;max-width:118px;padding:0 8px;font-size:13px}
+.filters{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:8px -16px 0;padding:2px 16px 4px}
+.filters::-webkit-scrollbar{display:none}
+.pill{flex:0 0 auto}
+.showing{display:none}
+.grid{gap:8px;margin-top:10px}
+.rowItem{min-height:66px;padding:10px}
+.mono{flex-basis:40px;width:40px;height:40px}
+.copy{padding:0 11px}
+}
+#drawerStatus:empty{display:none}
+#drawerStatus{font-size:14px;line-height:1.5}
+@media(max-width:640px) and (max-height:560px){
+.hero p{display:none}
+.hero{padding:10px 0 6px}
+.hero h1{font-size:21px}
+.modeRow{margin-top:6px;gap:4px}
+}
+@media(min-width:641px) and (max-height:480px){
+header{position:static;height:40px}
+.hero{padding:6px 0}
+.hero h1{font-size:20px}
+.hero p,.heroNote,.showing{display:none}
+.modeRow{margin-top:6px}
+.bar{top:0;padding:5px 0}
+.filters{flex-wrap:nowrap;overflow-x:auto;padding:3px 0;margin-top:2px}
+.pill{flex:none}
+.grid{margin-top:4px}
+}
+</style></head><body>
+<header><div class="logo">fx<span>-</span>studio · Katalog Konektor</div><div class="count" id="hcount"></div></header>
+<div class="wrap">
+<section class="hero"><div><h1>Sambungkan agent kamu ke <em>layanan yang kamu pakai.</em></h1>
+<p>Prompt setup-nya sudah ditinjau: host resmi, izin paling sempit, mulai dari tes baca. Pilih mode, salin, tempel ke agent kamu, selesai.</p>
+<div class="modeRow"><span>Prompt untuk</span><div class="seg" id="modeSeg" role="group" aria-label="Pilih mode prompt"><button type="button" data-mode="Muse">Muse</button><button type="button" data-mode="neutral">Platform lain</button></div></div></div>
+<div class="heroNote">Mode <b>Muse</b> memakai halaman isian aman Muse. Mode <b>Platform lain</b> netral untuk agent yang bisa jalanin kode dan simpan key aman, plus contoh kode bila masuk akal.</div>
+</section>
+<div class="bar" id="bar"><button class="barToggle" id="barToggle" aria-expanded="false" aria-controls="barPanel"><span>Cari &amp; filter</span><span class="state" id="barState"></span><span class="chev" aria-hidden="true">▾</span></button><div class="barPanel" id="barPanel"><div class="searchrow"><input class="search" id="q" type="search" placeholder="Cari Shopee, WhatsApp, database..." aria-label="Cari konektor"><select id="sort" aria-label="Urutkan"><option value="nama">Nama A-Z</option><option value="kat">Kategori</option></select></div>
+<div class="filters" id="filters"></div><p class="showing" id="showing"></p></div></div>
+<p class="sr" role="status" id="resultStatus"></p><p class="sr" role="status" id="copyStatus"></p>
+<noscript>Aktifkan JavaScript untuk mencari dan menyalin prompt konektor.</noscript>
+<main class="grid" id="grid"></main>
+<section class="how"><h2>Cara pakainya gampang</h2>
+<p>Pilih dulu modenya. Muse untuk Muse, Platform lain untuk agent apa pun yang bisa jalanin kode dan simpan key di environment variable atau secret manager.</p>
+<div class="steps">
+<div class="step"><b>1 · PILIH</b><h3>Pilih layanan</h3><p>Cari yang kamu pakai tiap hari, baca biaya dan yang perlu disiapkan di detailnya.</p></div>
+<div class="step"><b>2 · SALIN PROMPT</b><h3>Salin, tempel</h3><p>Tekan tombol salin di barisnya, lalu tempel prompt sesuai mode itu ke agent kamu. Di detail ada contoh kode Python bila masuk akal.</p></div>
+<div class="step"><b>3 · IKUTI PETUNJUK</b><h3>Key jangan di chat</h3><p>Di Muse isi key hanya di halaman isian aman. Di platform lain simpan sendiri di environment variable atau secret manager. API tanpa key melewati langkah ini.</p></div>
+</div></section>
+<footer>Katalog komunitas dari fx-studio, bukan daftar resmi Muse atau platform mana pun. Harga dan kuota bisa berubah, cek halaman resmi tiap layanan sebelum berlangganan. Prompt di sini ditinjau manual, keputusan akhir tetap di tangan kamu dan agent kamu.</footer>
+</div>
+<dialog class="drawer" id="drawer" aria-labelledby="dtitle"></dialog>
+<script>
+const DATA=__DATA__, CATS=__CATS__;let cat='Semua',sort='nama',lastFocus=null,mode='Muse';try{const saved=localStorage.getItem('konektor-mode');if(saved==='neutral'||saved==='Muse')mode=saved}catch(_){}
+const modeLabel=()=>mode==='Muse'?'Muse':'Platform lain';
+const promptFor=x=>mode==='Muse'?x.promptMuse:x.promptNeutral;
+const $=id=>document.getElementById(id);
+// Pasar Rempah Nusantara (fx chose B, 2026-12-26): one category, one hue family.
+const CAT_COLORS={
+'AI Model':['#FEE2E2','#991B1B'],'Data Publik':['#FFEDD5','#9A3412'],
+'Database':['#FEF9C3','#854D0E'],'Developer':['#ECFCCB','#3F6212'],
+'Email':['#CCFBF1','#134E4A'],'Hosting & Deploy':['#CFFAFE','#155E75'],
+'Marketplace':['#E0E7FF','#3730A3'],'Pembayaran':['#F3E8FF','#6B21A8'],
+'Pengiriman':['#FCE7F3','#701A75'],'Produktivitas':['#F5F5F4','#292524'],
+'WhatsApp & Pesan':['#FED7AA','#7C2D12']};
+function catVars(e,cat){const c=CAT_COLORS[cat];if(c){e.style.setProperty('--cat-tint',c[0]);e.style.setProperty('--cat-ink',c[1])}return e}
+function mono(x){const w=x.name.replace(/[^A-Za-z0-9 ]/g,'').split(' ').filter(Boolean);
+const ini=(w[0][0]+(w[1]?w[1][0]:w[0][1]||'')).toUpperCase();
+const d=document.createElement('div');d.className='mono';d.textContent=ini;catVars(d,x.cat);d.setAttribute('aria-hidden','true');return d}
+$('hcount').textContent=DATA.length+' konektor';
+const fEl=$('filters');
+const mobile=matchMedia('(max-width:640px)');
+const collator=new Intl.Collator('id');
+const normalize=t=>t.trim().replace(/\s+/gu,' ').toLocaleLowerCase('id');
+const records=DATA.map(x=>({x,terms:normalize([x.name,x.desc,x.cat,x.host,x.id].join(' '))}));
+['Semua',...CATS].forEach(c=>{const b=document.createElement('button');b.type='button';b.className='pill';b.textContent=c;b.dataset.cat=c;
+b.onclick=()=>{cat=c;render();closePanel(true)};catVars(b,c);fEl.appendChild(b)});
+function syncPills(){fEl.querySelectorAll('.pill').forEach(b=>{const on=b.dataset.cat===cat;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
+const on=fEl.querySelector('.pill.on');if(on&&fEl.scrollWidth>fEl.clientWidth)fEl.scrollLeft=Math.max(0,on.offsetLeft-16)}
+$('sort').onchange=e=>{sort=e.target.value;render();closePanel(true)};
+function syncMode(){document.querySelectorAll('#modeSeg button').forEach(b=>{const on=b.dataset.mode===mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))})}
+function setMode(next){if(next===mode){syncMode();return}
+mode=next;try{localStorage.setItem('konektor-mode',mode)}catch(_){}
+syncMode();syncBar($('grid').querySelectorAll('.rowItem').length);
+$('copyStatus').textContent='';
+$('grid').querySelectorAll('.copy').forEach(b=>{resetCopy(b);b.setAttribute('aria-label',b.dataset.prefix+modeLabel())})}
+document.querySelectorAll('#modeSeg button').forEach(b=>{b.onclick=()=>setMode(b.dataset.mode)});
+// fx rule: opening the dropdown never focuses search. Keyboard only when user taps input.
+function closePanel(refocus){if(!mobile.matches)return;const was=$('bar').classList.contains('open');
+$('bar').classList.remove('open');$('barToggle').setAttribute('aria-expanded','false');
+if(was&&refocus&&$('barPanel').contains(document.activeElement))$('barToggle').focus({preventScroll:true})}
+$('barToggle').onclick=()=>{const open=$('bar').classList.toggle('open');$('barToggle').setAttribute('aria-expanded',String(open));if(open)syncPills()};
+$('bar').addEventListener('keydown',e=>{if(e.key==='Escape'&&$('bar').classList.contains('open')){e.preventDefault();closePanel(true)}});
+mobile.addEventListener('change',()=>{closePanel(false)});
+let lastY=Math.max(0,scrollY),down=0;addEventListener('scroll',()=>{const y=Math.max(0,scrollY),dy=y-lastY;lastY=y;
+if(!mobile.matches||!$('bar').classList.contains('open')||$('drawer').open||document.activeElement===$('q')||document.activeElement===$('sort')||dy<0){down=0;return}
+down+=dy;if(down>8&&y>200){down=0;closePanel(false)}},{passive:true});
+function resetCopy(btn){clearTimeout(btn.copyTimer);btn.copyRun=null;
+btn.removeAttribute('aria-busy');if(btn.dataset.label)btn.textContent=btn.dataset.label}
+async function copyText(t,btn,name,status=$('copyStatus')){if(btn.copyRun)return null;
+resetCopy(btn);const run={};btn.copyRun=run;btn.setAttribute('aria-busy','true');
+if(!btn.dataset.label)btn.dataset.label=btn.textContent;
+status.textContent='';let ok=false;
+try{await navigator.clipboard.writeText(t);ok=true}catch(_){}
+if(btn.copyRun!==run||!btn.isConnected||!status.isConnected)return null;
+btn.copyRun=null;btn.removeAttribute('aria-busy');
+btn.textContent=ok?'Tersalin ✓':'Gagal menyalin';
+status.textContent=name+'. '+(ok?'Tersalin.':status===$('copyStatus')?'Buka detail untuk menyalin manual.':'Salin teks yang dipilih secara manual.');
+btn.copyTimer=setTimeout(()=>{btn.textContent=btn.dataset.label},3600);return ok}
+function syncBar(count){const q=$('q').value.trim();$('barState').textContent=modeLabel()+' · '+(q?'"'+q+'" · ':'')+(cat==='Semua'?'':cat+' · ')+count+' hasil'}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function render(){syncPills();const q=normalize($('q').value);
+let list=records.filter(r=>(cat==='Semua'||r.x.cat===cat)&&r.terms.includes(q)).map(r=>r.x);
+list.sort((a,b)=>(sort==='kat'&&collator.compare(a.cat,b.cat))||collator.compare(a.name,b.name));
+$('showing').textContent='Menampilkan '+list.length+' dari '+DATA.length+' konektor';
+$('resultStatus').textContent=$('showing').textContent;
+syncBar(list.length);
+const g=$('grid');g.textContent='';
+if(!list.length){const e=el('div','empty','Belum ada konektor yang cocok. Coba kata lain, atau reset filternya.');
+const r=el('button',null,'Reset semua filter');r.type='button';r.onclick=()=>{cat='Semua';$('q').value='';sort='nama';$('sort').value='nama';render();(mobile.matches?$('barToggle'):$('q')).focus({preventScroll:true})};
+e.appendChild(document.createElement('br'));e.appendChild(r);g.appendChild(e);return}
+list.forEach(x=>{const d=catVars(el('article','rowItem'),x.cat);
+d.appendChild(mono(x));
+const mid=el('div','mid');const h3=el('h3');const detail=el('button','detail',x.name);detail.type='button';
+detail.setAttribute('aria-label','Buka detail '+x.name);detail.setAttribute('aria-haspopup','dialog');detail.setAttribute('aria-controls','drawer');
+detail.onclick=e=>{e.stopPropagation();openDrawer(x,detail)};h3.appendChild(detail);mid.appendChild(h3);mid.appendChild(el('p',null,x.desc));
+const meta=el('div','meta');const cb=el('b',null,x.cat);meta.appendChild(cb);
+meta.appendChild(document.createTextNode(' · '+x.cost));mid.appendChild(meta);d.appendChild(mid);
+const b=el('button','copy','Salin');b.type='button';
+b.dataset.prefix=(x.reviewOnly?'Salin prompt tinjauan ':'Salin prompt setup ')+x.name+' mode ';
+b.setAttribute('aria-label',b.dataset.prefix+modeLabel());
+b.onclick=e=>{e.stopPropagation();copyText(promptFor(x),b,x.name)};d.appendChild(b);
+d.onclick=()=>openDrawer(x,detail);
+g.appendChild(d)})}
+function drow(label,value){const r=el('div','drow');r.appendChild(el('b',null,label));
+const s=el('span');if(value instanceof Node)s.appendChild(value);else s.textContent=value;r.appendChild(s);return r}
+function docLink(raw){try{const u=new URL(raw);if(u.protocol==='https:'&&!u.username&&!u.password){const a=el('a',null,u.href);a.href=u.href;a.target='_blank';a.rel='noopener noreferrer';return a}}catch(_){}return el('span',null,'Tautan tidak tersedia')}
+function openDrawer(x,from){const d=$('drawer');if(d.open)return;lastFocus=from||document.activeElement;d.textContent='';catVars(d,x.cat);
+const closeBtn=el('button','close','✕');closeBtn.type='button';closeBtn.setAttribute('aria-label','Tutup');closeBtn.onclick=()=>d.close();d.appendChild(closeBtn);
+const head=el('div','dhead');head.appendChild(mono(x));
+const ht=el('div');ht.appendChild(el('div','dcat',x.cat));
+const h2=el('h2',null,x.name);h2.id='dtitle';ht.appendChild(h2);head.appendChild(ht);d.appendChild(head);
+d.appendChild(el('p','ddesc',x.desc));
+d.appendChild(drow('Prompt',x.reviewOnly?'Tinjauan kebijakan, tanpa panggilan API':'Sudah ditinjau, izin paling sempit, tes baca dulu'));
+d.appendChild(drow('Host resmi',x.host));
+if(x.testHost&&x.testHost!==x.host)d.appendChild(drow('Host tes',x.testHost));
+d.appendChild(drow('Autentikasi',x.auth));
+d.appendChild(drow('Yang disiapkan',x.needs));
+d.appendChild(drow('Biaya',x.cost));
+d.appendChild(drow(x.reviewOnly?'Tinjauan':'Tes pertama',x.reviewOnly?x.test:'Baca saja: '+x.test));
+const integration=el('span');d.appendChild(drow('Integrasi resmi',integration));
+d.appendChild(drow('Dokumentasi',docLink(x.docs)));
+d.appendChild(el('h3',null,'Cara pakai'));
+const seg=el('div','seg');seg.setAttribute('role','group');seg.setAttribute('aria-label','Pilih mode prompt');
+[['Muse','Muse'],['neutral','Platform lain']].forEach(([value,label])=>{const b=el('button',null,label);b.type='button';b.dataset.mode=value;
+b.onclick=()=>{if(value!==mode){setMode(value);syncDrawer()}};seg.appendChild(b)});d.appendChild(seg);
+const cara=el('p');d.appendChild(cara);
+let tab='prompt';
+const tabs=el('div','tabs');tabs.setAttribute('role','group');tabs.setAttribute('aria-label','Pilih isi detail');
+const pre=el('pre');pre.id='detailText';pre.tabIndex=0;pre.setAttribute('role','region');
+const status=el('p');status.id='drawerStatus';status.setAttribute('role','status');
+const dc=el('button','dcopy','');dc.type='button';
+function syncDrawer(){resetCopy(dc);status.textContent='';
+integration.textContent=mode==='Muse'?(x.official?'Biasanya sudah ada di Settings > Connectors, cek itu dulu':'Cek ketersediaan di Settings > Connectors di Muse'):'Cek integrasi resmi di platform agent kamu dulu';
+cara.textContent=x.reviewOnly?'Salin prompt tinjauan di bawah, tempel ke agent kamu. Tanpa key, tanpa panggilan API.':mode==='Muse'?(x.keyless?'1. Salin prompt di bawah. 2. Tempel ke Muse kamu. 3. API ini tanpa key, lewati halaman isian aman.':'1. Salin prompt di bawah. 2. Tempel ke Muse kamu. 3. Agent membuka halaman isian aman, isi key di sana, bukan di chat.'):(x.keyless?'1. Salin prompt di bawah. 2. Tempel ke agent kamu. 3. API ini tanpa key.':'1. Salin prompt di bawah. 2. Tempel ke agent kamu. 3. Simpan key sendiri di environment variable atau secret manager, jangan di chat.');
+seg.querySelectorAll('button').forEach(b=>{const on=b.dataset.mode===mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
+tabs.querySelectorAll('button').forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
+const content=tab==='code'?x.codeExample:promptFor(x);
+if(pre.textContent!==content){pre.textContent=content;pre.scrollTop=0;pre.scrollLeft=0}
+pre.setAttribute('aria-label',tab==='code'?'Contoh kode Python':'Prompt untuk '+modeLabel());
+dc.textContent=tab==='code'?'Salin contoh kode':(x.reviewOnly?'Salin prompt tinjauan mode ':'Salin prompt setup mode ')+modeLabel();
+dc.dataset.label=dc.textContent}
+[['prompt','Prompt'],['code','Contoh kode']].forEach(([value,label])=>{if(value==='code'&&!x.codeExample)return;
+const b=el('button',null,label);b.type='button';b.dataset.tab=value;b.setAttribute('aria-controls',pre.id);
+b.onclick=()=>{if(tab!==value){tab=value;syncDrawer()}};tabs.appendChild(b)});
+if(x.codeExample)d.appendChild(tabs);
+else d.appendChild(el('p',null,x.reviewOnly?'Hanya tinjauan kebijakan. Tanpa contoh kode, helper, atau panggilan API.':'Belum ada contoh kode. Periksa dokumentasi dan dukungan platform sebelum melanjutkan.'));
+d.appendChild(pre);d.appendChild(status);
+dc.onclick=async()=>{const ok=await copyText(pre.textContent,dc,x.name,status);
+if(ok===false&&d.open&&pre.isConnected){const r=document.createRange();r.selectNodeContents(pre);
+const sel=getSelection();sel.removeAllRanges();sel.addRange(r)}};
+d.appendChild(dc);syncDrawer();
+d.showModal();d.scrollTop=0;closeBtn.focus({preventScroll:true})}
+$('drawer').addEventListener('close',()=>{if($('drawer').open)return;
+const dc=$('drawer').querySelector('.dcopy');if(dc)resetCopy(dc);
+if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});lastFocus=null});
+let onBackdrop=false;
+$('drawer').addEventListener('pointerdown',e=>{const r=$('drawer').getBoundingClientRect();
+onBackdrop=e.target===$('drawer')&&(e.clientX<r.left||e.clientX>=r.right||e.clientY<r.top||e.clientY>=r.bottom)});
+$('drawer').addEventListener('click',e=>{const r=$('drawer').getBoundingClientRect();
+const outside=e.target===$('drawer')&&(e.clientX<r.left||e.clientX>=r.right||e.clientY<r.top||e.clientY>=r.bottom);
+if(onBackdrop&&outside)$('drawer').close();onBackdrop=false});
+$('q').addEventListener('input',render);syncMode();render();
+</script></body></html>
