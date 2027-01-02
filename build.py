@@ -228,7 +228,7 @@ def make_instinct_prompt(x):
             f"2. Buka dan jelaskan kebijakan ini kepada saya sebelum melanjutkan. {x['docs']}",
             "3. Ini peninjauan tanpa key. Jangan buat helper pencarian generik, jangan pakai Vault, dan jangan memanggil server publik secara otomatis.",
             "4. Jelaskan batas total 1 permintaan/detik per aplikasi, identitas aplikasi melalui User-Agent atau Referer yang valid, atribusi OpenStreetMap, cache, kemampuan mengganti layanan, larangan pelengkapan otomatis dan pengambilan sistematis. Jangan kirim data pribadi atau rahasia.",
-            "5. Jelaskan juga bahwa cache dan pengaturan laju butuh runtime yang terbukti bisa menyimpannya. Kalau pemakaian rutin dibutuhkan, arahkan ke instans sendiri atau penyedia berbayar.",
+            "5. Jelaskan juga bahwa cache dan pengaturan laju butuh sistem yang terbukti bisa menyimpannya. Kalau pemakaian rutin dibutuhkan, arahkan ke instans sendiri atau penyedia berbayar.",
             "6. Tinjau kebutuhan dan kepatuhan aplikasi, termasuk tanggung jawab pengembang. Simpan ringkasan kebijakan dan sumber, lalu berhenti. Keputusan penggunaan ada pada saya.",
             f"Catatan Instinct: {note}",
         ))
@@ -250,8 +250,9 @@ def make_instinct_prompt(x):
                   "host yang tepat. Jangan gunakan teks petunjuk sebagai alamat, dan jangan "
                   "asumsikan localhost, jaringan privat, atau tailnet bisa dijangkau Instinct.")
     if x["signed"]:
-        check += (" Tanda tangan permintaan harus dihitung di endpoint atau runtime aman yang saya "
-                  "pegang. Jika jalur itu belum ada, berhenti dan jelaskan.")
+        check += (" Tanda tangan permintaan harus dihitung di endpoint publik HTTPS aman yang saya "
+                  "pegang, misalnya workflow n8n atau Activepieces saya. Jika jalur itu belum ada, "
+                  "berhenti dan jelaskan.")
     check += CHECK_EXTRA.get(x["id"], "")
     if x["id"] in INSTINCT_OFFICIAL:
         access = ("3. Tidak perlu key dan jangan minta token. Izin diberikan saat menyambungkan "
@@ -273,8 +274,8 @@ def make_instinct_prompt(x):
                   "ditempel di chat. Jika Instinct menyediakan tautan atau formulir Vault dan Vault "
                   "terbukti bisa menyisipkan rahasia ke header atau tanda tangan tanpa membuka nilainya, "
                   "pakai jalur itu. Jika tidak terbukti, key tinggal di endpoint publik HTTPS yang saya "
-                  "pegang, misalnya workflow n8n atau Activepieces, atau di environment variable dan "
-                  "secret manager runtime saya, lalu Instinct memanggil endpoint itu. Alternatifnya saya "
+                  "pegang, misalnya workflow n8n atau Activepieces milik saya, lalu Instinct memanggil "
+                  "endpoint itu. Alternatifnya saya "
                   "masuk lewat browser dan Vault hanya mengisi login tersimpan. Jika tidak ada jalur aman "
                   "yang terbukti, berhenti dan minta cara aman, jangan akali.")
         scope = ("4. Gunakan kredensial hanya untuk host dan lingkungan yang telah dikonfirmasi. "

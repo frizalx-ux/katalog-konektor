@@ -53,6 +53,10 @@ def contract_failures(x):
         f.append("prompt Instinct masih merujuk Muse")
     if "\u2013" in x["promptInstinct"]:
         f.append("en dash di prompt Instinct")
+    instinct_lower = x["promptInstinct"].lower()
+    for phrase in ("environment variable", "secret manager", "runtime"):
+        if phrase in instinct_lower:
+            f.append(f"frasa {phrase} di prompt Instinct")
     if not x["keyless"] and not x["reviewOnly"]:
         if "secret manager" not in x["promptNeutral"]: f.append("prompt netral tanpa secret manager")
         if x["id"] not in b.INSTINCT_OFFICIAL and "Jangan pernah meminta key" not in x["promptInstinct"]:

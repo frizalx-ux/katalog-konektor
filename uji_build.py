@@ -91,6 +91,9 @@ class TestCatalog(unittest.TestCase):
             self.assertNotIn("Settings > Connectors", p)
             self.assertNotIn("\u2014", p)
             self.assertNotIn("\u2013", p)
+            self.assertNotIn("environment variable", p.lower())
+            self.assertNotIn("secret manager", p.lower())
+            self.assertNotIn("runtime", p.lower())
             if x["reviewOnly"]:
                 self.assertIn("Jangan aktifkan", p)
                 self.assertNotIn("gunakan itu saja", p)
@@ -108,7 +111,7 @@ class TestCatalog(unittest.TestCase):
                 self.assertIn("Jangan pernah meminta key", p)
                 self.assertIn("Vault", p)
                 self.assertIn("endpoint publik HTTPS", p)
-                self.assertIn("secret manager", p)
+                self.assertIn("workflow n8n atau Activepieces milik saya", p)
                 self.assertIn("berhenti dan minta cara aman", p)
         self.assertIn("data-mode=\"Instinct\"", self.tpl)
         self.assertIn("promptInstinct", self.tpl)
