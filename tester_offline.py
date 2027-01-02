@@ -36,7 +36,7 @@ def contract_failures(x):
         if not TEST_RE.match(x["test"]) and "MCP" not in x["test"]: f.append("test bukan metode+path konkret")
         host = x["testHost"]
         if " " not in host and not HOST_RE.match(host): f.append(f"testHost tidak valid: {host}")
-    for label, p in (("Muse", x["promptMuse"]), ("netral", x["promptNeutral"])):
+    for label, p in (("Muse", x["promptMuse"]), ("netral", x["promptNeutral"]), ("Instinct", x["promptInstinct"])):
         if x["reviewOnly"]:
             if "jangan buat helper" not in p.lower() and "tinjau" not in p.lower():
                 f.append(f"prompt {label} reviewOnly tanpa larangan helper")
@@ -47,8 +47,16 @@ def contract_failures(x):
     if "Settings > Connectors" not in x["promptMuse"]: f.append("prompt Muse tanpa cek resmi")
     if "Muse" in x["promptNeutral"] or "Settings > Connectors" in x["promptNeutral"]:
         f.append("prompt netral masih merujuk Muse")
+    if "Instinct" not in x["promptInstinct"] or "Catatan Instinct:" not in x["promptInstinct"]:
+        f.append("prompt Instinct tanpa identitas atau catatan")
+    if "Settings > Connectors" in x["promptInstinct"]:
+        f.append("prompt Instinct masih merujuk Muse")
+    if "\u2013" in x["promptInstinct"]:
+        f.append("en dash di prompt Instinct")
     if not x["keyless"] and not x["reviewOnly"]:
         if "secret manager" not in x["promptNeutral"]: f.append("prompt netral tanpa secret manager")
+        if x["id"] not in b.INSTINCT_OFFICIAL and "Jangan pernah meminta key" not in x["promptInstinct"]:
+            f.append("prompt Instinct berkunci tanpa larangan key di chat")
         if "isian aman" not in x["promptMuse"]: f.append("prompt Muse tanpa isian aman")
     if x["signed"] and x["codeExample"]: f.append("signed tidak boleh contoh kode karangan")
     if x["reviewOnly"] and x["codeExample"]: f.append("reviewOnly tidak boleh contoh kode")
@@ -207,7 +215,7 @@ def main():
     coded = sum(1 for x in items if x["codeExample"])
     killed, total, survived = mutations(items)
     report = {
-        "connectors": len(items), "prompts": len(items) * 2, "codeExamples": coded,
+        "connectors": len(items), "prompts": len(items) * 3, "codeExamples": coded,
         "simulatedScenariosPerCode": 5, "simulations": coded * 5,
         "failed": failed, "mutationsKilled": killed, "mutationsTotal": total,
         "mutationsSurvived": survived,

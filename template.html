@@ -1,6 +1,6 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Katalog Konektor Agent, fx-studio</title><meta name="description" content="55 konektor yang prompt-nya sudah ditinjau untuk Muse dan platform agent lain: marketplace Indonesia, WhatsApp, pembayaran, database, model AI. Pilih mode, salin prompt, tempel ke agent kamu.">
-<link rel="canonical" href="https://konektor.fx-studio.web.id/"><meta property="og:title" content="Katalog Konektor Agent, fx-studio"><meta property="og:description" content="Pilih layanan dan mode Muse atau platform lain, salin prompt setup yang sudah ditinjau, tempel ke agent kamu."><meta property="og:type" content="website"><meta property="og:locale" content="id_ID"><meta property="og:url" content="https://konektor.fx-studio.web.id/"><meta name="twitter:card" content="summary">
+<title>Katalog Konektor Agent, fx-studio</title><meta name="description" content="55 konektor yang prompt-nya sudah ditinjau untuk Muse, Instinct, dan platform agent lain: marketplace Indonesia, WhatsApp, pembayaran, database, model AI. Pilih mode, salin prompt, tempel ke agent kamu.">
+<link rel="canonical" href="https://konektor.fx-studio.web.id/"><meta property="og:title" content="Katalog Konektor Agent, fx-studio"><meta property="og:description" content="Pilih layanan dan mode Muse, Instinct, atau platform lain, salin prompt setup yang sudah ditinjau, tempel ke agent kamu."><meta property="og:type" content="website"><meta property="og:locale" content="id_ID"><meta property="og:url" content="https://konektor.fx-studio.web.id/"><meta name="twitter:card" content="summary">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600&family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--font-display:'Fredoka','Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-body:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--font-mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
@@ -9,6 +9,9 @@
 header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid #111110;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 18px}
 .logo{font-family:var(--font-display);font-weight:600;font-size:17px;letter-spacing:-.01em}.logo span{color:#C2410C}
 .count{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#666560}
+.headRight{display:flex;align-items:center;gap:14px}
+.ghLink{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 13px;border:1.5px solid #111110;border-radius:999px;background:#fff;color:#111110;font-family:var(--font-mono);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;text-decoration:none;white-space:nowrap}
+.ghLink:hover{background:#111110;color:#fff}
 .wrap{max-width:1180px;margin:0 auto;padding:0 16px 56px}
 .hero{padding:22px 0 14px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
 .hero h1{font-family:var(--font-display);font-weight:600;text-wrap:balance;font-size:clamp(26px,4vw,40px);line-height:1.15;margin:0;letter-spacing:-.01em}
@@ -16,8 +19,8 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:2px solid 
 .hero p{margin:8px 0 0;font-size:14.5px;line-height:1.5;color:#3d3c38;max-width:560px}
 .modeRow{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
 .modeRow span{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#666560}
-.seg{display:inline-flex;border:1.5px solid #111110;border-radius:999px;background:#fff;padding:3px;gap:3px}
-.seg button{min-height:40px;border:0;border-radius:999px;background:transparent;font-family:inherit;font-weight:700;font-size:13.5px;padding:0 16px;cursor:pointer;color:#111110}
+.seg{display:inline-flex;max-width:100%;border:1.5px solid #111110;border-radius:999px;background:#fff;padding:3px;gap:3px}
+.seg button{min-height:40px;border:0;border-radius:999px;background:transparent;font-family:inherit;font-weight:700;font-size:13.5px;padding:0 16px;cursor:pointer;color:#111110;white-space:nowrap}
 .seg button.on{background:#C2410C;color:#fff}
 .tabs{display:flex;gap:7px;margin:14px 0 10px}
 .tabs button{min-height:42px;border:1.5px solid #111110;border-radius:999px;background:#fff;font-family:inherit;font-weight:700;font-size:13.5px;padding:0 16px;cursor:pointer}
@@ -78,13 +81,13 @@ a{color:#C2410C}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:640px){
 header{position:static;height:50px;padding:0 14px}
-.logo{font-size:15px;white-space:nowrap}.count{font-size:10px;white-space:nowrap}
+.logo{font-size:15px;white-space:nowrap}.count{display:none}.ghLink{min-height:38px;padding:0 11px}
 .hero{padding:16px 0 10px;display:block}
 .hero h1{font-size:25px}.hero p{font-size:13.5px;margin-top:6px}
 .modeRow{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
 .modeRow span{font-family:var(--font-mono);font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:#666560}
-.seg{display:inline-flex;border:1.5px solid #111110;border-radius:999px;background:#fff;padding:3px;gap:3px}
-.seg button{min-height:40px;border:0;border-radius:999px;background:transparent;font-family:inherit;font-weight:700;font-size:13.5px;padding:0 16px;cursor:pointer;color:#111110}
+.seg{display:flex;width:100%;max-width:100%;border:1.5px solid #111110;border-radius:999px;background:#fff;padding:3px;gap:3px}
+.seg button{flex:1 1 0;min-width:0;min-height:40px;border:0;border-radius:999px;background:transparent;font-family:inherit;font-weight:700;font-size:13px;padding:0 6px;cursor:pointer;color:#111110;white-space:nowrap}
 .seg button.on{background:#C2410C;color:#fff}
 .tabs{display:flex;gap:7px;margin:14px 0 10px}
 .tabs button{min-height:42px;border:1.5px solid #111110;border-radius:999px;background:#fff;font-family:inherit;font-weight:700;font-size:13.5px;padding:0 16px;cursor:pointer}
@@ -127,12 +130,12 @@ header{position:static;height:40px}
 .grid{margin-top:4px}
 }
 </style></head><body>
-<header><div class="logo">fx<span>-</span>studio · Katalog Konektor</div><div class="count" id="hcount"></div></header>
+<header><div class="logo">fx<span>-</span>studio · Katalog Konektor</div><div class="headRight"><div class="count" id="hcount"></div><a class="ghLink" href="https://github.com/frizalx-ux/katalog-konektor" target="_blank" rel="noopener noreferrer" aria-label="Lihat source katalog ini di GitHub">GitHub ↗</a></div></header>
 <div class="wrap">
 <section class="hero"><div><h1>Sambungkan agent kamu ke <em>layanan yang kamu pakai.</em></h1>
 <p>Prompt setup-nya sudah ditinjau: host resmi, izin paling sempit, mulai dari tes baca. Pilih mode, salin, tempel ke agent kamu, selesai.</p>
-<div class="modeRow"><span>Prompt untuk</span><div class="seg" id="modeSeg" role="group" aria-label="Pilih mode prompt"><button type="button" data-mode="Muse">Muse</button><button type="button" data-mode="neutral">Platform lain</button></div></div></div>
-<div class="heroNote">Mode <b>Muse</b> memakai halaman isian aman Muse. Mode <b>Platform lain</b> netral untuk agent yang bisa jalanin kode dan simpan key aman, plus contoh kode bila masuk akal.</div>
+<div class="modeRow"><span>Prompt untuk</span><div class="seg" id="modeSeg" role="group" aria-label="Pilih mode prompt"><button type="button" data-mode="Muse">Muse</button><button type="button" data-mode="Instinct">Instinct</button><button type="button" data-mode="neutral">Platform lain</button></div></div></div>
+<div class="heroNote">Mode <b>Muse</b> memakai halaman isian aman Muse. Mode <b>Instinct</b> cek Connectors dulu, key tidak lewat chat, dan kerja berulang tidak mengasumsikan proses persisten atau webhook. Mode <b>Platform lain</b> netral untuk agent yang bisa jalanin kode dan simpan key aman, plus contoh kode bila masuk akal.</div>
 </section>
 <div class="bar" id="bar"><button class="barToggle" id="barToggle" aria-expanded="false" aria-controls="barPanel"><span>Cari &amp; filter</span><span class="state" id="barState"></span><span class="chev" aria-hidden="true">▾</span></button><div class="barPanel" id="barPanel"><div class="searchrow"><input class="search" id="q" type="search" placeholder="Cari Shopee, WhatsApp, database..." aria-label="Cari konektor"><select id="sort" aria-label="Urutkan"><option value="nama">Nama A-Z</option><option value="kat">Kategori</option></select></div>
 <div class="filters" id="filters"></div><p class="showing" id="showing"></p></div></div>
@@ -140,19 +143,20 @@ header{position:static;height:40px}
 <noscript>Aktifkan JavaScript untuk mencari dan menyalin prompt konektor.</noscript>
 <main class="grid" id="grid"></main>
 <section class="how"><h2>Cara pakainya gampang</h2>
-<p>Pilih dulu modenya. Muse untuk Muse, Platform lain untuk agent apa pun yang bisa jalanin kode dan simpan key di environment variable atau secret manager.</p>
+<p>Pilih dulu modenya. Muse untuk Muse, Instinct untuk Instinct, Platform lain untuk agent apa pun yang bisa jalanin kode dan simpan key di environment variable atau secret manager.</p>
 <div class="steps">
 <div class="step"><b>1 · PILIH</b><h3>Pilih layanan</h3><p>Cari yang kamu pakai tiap hari, baca biaya dan yang perlu disiapkan di detailnya.</p></div>
-<div class="step"><b>2 · SALIN PROMPT</b><h3>Salin, tempel</h3><p>Tekan tombol salin di barisnya, lalu tempel prompt sesuai mode itu ke agent kamu. Di detail ada contoh kode Python bila masuk akal.</p></div>
-<div class="step"><b>3 · IKUTI PETUNJUK</b><h3>Key jangan di chat</h3><p>Di Muse isi key hanya di halaman isian aman. Di platform lain simpan sendiri di environment variable atau secret manager. API tanpa key melewati langkah ini.</p></div>
+<div class="step"><b>2 · SALIN PROMPT</b><h3>Salin, tempel</h3><p>Tekan tombol salin di barisnya, lalu tempel prompt sesuai mode itu ke agent kamu. Di detail ada contoh kode Python bila masuk akal; mode Instinct tidak membawa contoh kode.</p></div>
+<div class="step"><b>3 · IKUTI PETUNJUK</b><h3>Key jangan di chat</h3><p>Di Muse isi key hanya di halaman isian aman. Di Instinct jangan tempel key di chat: pakai Vault hanya bila terbukti bisa menyisipkan rahasia, atau taruh key di endpoint publik yang kamu pegang. Di platform lain simpan sendiri di environment variable atau secret manager. API tanpa key melewati langkah ini.</p></div>
 </div></section>
-<footer>Katalog komunitas dari fx-studio, bukan daftar resmi Muse atau platform mana pun. Harga dan kuota bisa berubah, cek halaman resmi tiap layanan sebelum berlangganan. Prompt di sini ditinjau manual, keputusan akhir tetap di tangan kamu dan agent kamu.</footer>
+<footer>Katalog komunitas dari fx-studio, bukan daftar resmi Muse, Instinct, atau platform mana pun. Harga dan kuota bisa berubah, cek halaman resmi tiap layanan sebelum berlangganan. Prompt di sini ditinjau manual, keputusan akhir tetap di tangan kamu dan agent kamu. Source-nya terbuka di <a href="https://github.com/frizalx-ux/katalog-konektor" target="_blank" rel="noopener noreferrer">GitHub frizalx-ux/katalog-konektor</a>.</footer>
 </div>
 <dialog class="drawer" id="drawer" aria-labelledby="dtitle"></dialog>
 <script>
-const DATA=__DATA__, CATS=__CATS__;let cat='Semua',sort='nama',lastFocus=null,mode='Muse';try{const saved=localStorage.getItem('konektor-mode');if(saved==='neutral'||saved==='Muse')mode=saved}catch(_){}
-const modeLabel=()=>mode==='Muse'?'Muse':'Platform lain';
-const promptFor=x=>mode==='Muse'?x.promptMuse:x.promptNeutral;
+const DATA=__DATA__, CATS=__CATS__;let cat='Semua',sort='nama',lastFocus=null,mode='Muse';try{const saved=localStorage.getItem('konektor-mode');if(saved==='neutral'||saved==='Muse'||saved==='Instinct')mode=saved}catch(_){}
+const modeLabel=()=>mode==='Muse'?'Muse':mode==='Instinct'?'Instinct':'Platform lain';
+const INSTINCT_OFFICIAL=new Set(['slack','notion','linear','github']);
+const promptFor=x=>mode==='Muse'?x.promptMuse:mode==='Instinct'?x.promptInstinct:x.promptNeutral;
 const $=id=>document.getElementById(id);
 // Pasar Rempah Nusantara (fx chose B, 2026-12-26): one category, one hue family.
 const CAT_COLORS={
@@ -251,7 +255,7 @@ const integration=el('span');d.appendChild(drow('Integrasi resmi',integration));
 d.appendChild(drow('Dokumentasi',docLink(x.docs)));
 d.appendChild(el('h3',null,'Cara pakai'));
 const seg=el('div','seg');seg.setAttribute('role','group');seg.setAttribute('aria-label','Pilih mode prompt');
-[['Muse','Muse'],['neutral','Platform lain']].forEach(([value,label])=>{const b=el('button',null,label);b.type='button';b.dataset.mode=value;
+[['Muse','Muse'],['Instinct','Instinct'],['neutral','Platform lain']].forEach(([value,label])=>{const b=el('button',null,label);b.type='button';b.dataset.mode=value;
 b.onclick=()=>{if(value!==mode){setMode(value);syncDrawer()}};seg.appendChild(b)});d.appendChild(seg);
 const cara=el('p');d.appendChild(cara);
 let tab='prompt';
@@ -259,9 +263,10 @@ const tabs=el('div','tabs');tabs.setAttribute('role','group');tabs.setAttribute(
 const pre=el('pre');pre.id='detailText';pre.tabIndex=0;pre.setAttribute('role','region');
 const status=el('p');status.id='drawerStatus';status.setAttribute('role','status');
 const dc=el('button','dcopy','');dc.type='button';
-function syncDrawer(){resetCopy(dc);status.textContent='';
-integration.textContent=mode==='Muse'?(x.official?'Biasanya sudah ada di Settings > Connectors, cek itu dulu':'Cek ketersediaan di Settings > Connectors di Muse'):'Cek integrasi resmi di platform agent kamu dulu';
-cara.textContent=x.reviewOnly?'Salin prompt tinjauan di bawah, tempel ke agent kamu. Tanpa key, tanpa panggilan API.':mode==='Muse'?(x.keyless?'1. Salin prompt di bawah. 2. Tempel ke Muse kamu. 3. API ini tanpa key, lewati halaman isian aman.':'1. Salin prompt di bawah. 2. Tempel ke Muse kamu. 3. Agent membuka halaman isian aman, isi key di sana, bukan di chat.'):(x.keyless?'1. Salin prompt di bawah. 2. Tempel ke agent kamu. 3. API ini tanpa key.':'1. Salin prompt di bawah. 2. Tempel ke agent kamu. 3. Simpan key sendiri di environment variable atau secret manager, jangan di chat.');
+function syncDrawer(){if(mode==='Instinct'&&tab==='code')tab='prompt';resetCopy(dc);status.textContent='';
+if(tabs.parentNode)tabs.style.display=mode==='Instinct'?'none':'';
+integration.textContent=mode==='Muse'?(x.official?'Biasanya sudah ada di Settings > Connectors, cek itu dulu':'Cek ketersediaan di Settings > Connectors di Muse'):mode==='Instinct'?(INSTINCT_OFFICIAL.has(x.id)?'Sudah ada di Connectors Instinct, sambungkan lewat OAuth di sana':'Cek dulu Connectors di Instinct, mungkin sudah ada jalur resminya'):'Cek integrasi resmi di platform agent kamu dulu';
+cara.textContent=x.reviewOnly?'Salin prompt tinjauan di bawah, tempel ke agent kamu. Tanpa key, tanpa panggilan API.':mode==='Muse'?(x.keyless?'1. Salin prompt di bawah. 2. Tempel ke Muse kamu. 3. API ini tanpa key, lewati halaman isian aman.':'1. Salin prompt di bawah. 2. Tempel ke Muse kamu. 3. Agent membuka halaman isian aman, isi key di sana, bukan di chat.'):mode==='Instinct'?(x.keyless?'1. Salin prompt di bawah. 2. Tempel ke Instinct kamu. 3. API ini tanpa key, tidak ada yang perlu disimpan.':'1. Salin prompt di bawah. 2. Tempel ke Instinct kamu. 3. Jangan tempel key di chat: pakai Vault hanya bila terbukti bisa menyisipkan rahasia, atau taruh key di endpoint publik yang kamu pegang.'):(x.keyless?'1. Salin prompt di bawah. 2. Tempel ke agent kamu. 3. API ini tanpa key.':'1. Salin prompt di bawah. 2. Tempel ke agent kamu. 3. Simpan key sendiri di environment variable atau secret manager, jangan di chat.');
 seg.querySelectorAll('button').forEach(b=>{const on=b.dataset.mode===mode;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
 tabs.querySelectorAll('button').forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle('on',on);b.setAttribute('aria-pressed',String(on))});
 const content=tab==='code'?x.codeExample:promptFor(x);

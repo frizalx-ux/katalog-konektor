@@ -74,6 +74,8 @@ TEST_HOST = {
 }
 INSTANCE = {"waha-whatsapp", "upstash-redis", "n8n", "freellmapi-self-hosted"}
 NOMINATIM = "openstreetmap-nominatim"
+INSTINCT_OFFICIAL = {"slack", "notion", "linear", "github"}
+INSTINCT_NOTES = json.loads((ROOT / "instinct-notes.json").read_text(encoding="utf-8"))
 URL_CRED = {"telegram-bot"}
 CHECK_EXTRA = {
     "telegram-bot": " Token wajib di jalur URL. Jika URL tidak dapat disamarkan pada semua log dan galat, berhenti sebelum meminta akses.",
@@ -213,6 +215,85 @@ def make_neutral_prompt(x, code):
                   "variabel terpisah dengan nama jelas, jangan digabung kecuali "
                   "dokumentasi resmi memang meminta format gabungan."]
     return "\n".join(lines)
+
+
+def make_instinct_prompt(x):
+    note = INSTINCT_NOTES.get(x["id"])
+    if not note:
+        raise ValueError(f"{x['name']}: catatan Instinct belum ada")
+    if x["reviewOnly"]:
+        return "\n".join((
+            "Tolong tinjau kelayakan penggunaan Nominatim untuk aplikasi saya di Instinct.",
+            "1. Tinjau saja informasi integrasi resmi di Connectors Instinct bila tersedia. Jangan aktifkan atau pakai layanan.",
+            f"2. Buka dan jelaskan kebijakan ini kepada saya sebelum melanjutkan. {x['docs']}",
+            "3. Ini peninjauan tanpa key. Jangan buat helper pencarian generik, jangan pakai Vault, dan jangan memanggil server publik secara otomatis.",
+            "4. Jelaskan batas total 1 permintaan/detik per aplikasi, identitas aplikasi melalui User-Agent atau Referer yang valid, atribusi OpenStreetMap, cache, kemampuan mengganti layanan, larangan pelengkapan otomatis dan pengambilan sistematis. Jangan kirim data pribadi atau rahasia.",
+            "5. Jelaskan juga bahwa cache dan pengaturan laju butuh runtime yang terbukti bisa menyimpannya. Kalau pemakaian rutin dibutuhkan, arahkan ke instans sendiri atau penyedia berbayar.",
+            "6. Tinjau kebutuhan dan kepatuhan aplikasi, termasuk tanggung jawab pengembang. Simpan ringkasan kebijakan dan sumber, lalu berhenti. Keputusan penggunaan ada pada saya.",
+            f"Catatan Instinct: {note}",
+        ))
+    if x["id"] in INSTINCT_OFFICIAL:
+        first = ("1. Layanan ini tersedia di Connectors Instinct. Sambungkan di sana lewat OAuth "
+                 "dan hentikan pemasangan custom; jangan minta token.")
+    else:
+        first = ("1. Cek dulu Connectors di Instinct. Jika integrasi resmi mencukupi, gunakan itu saja "
+                 "dan hentikan pemasangan custom.")
+    check = (f"2. Baca {x['docs']}\nMetode autentikasi yang perlu dicek ialah {x['auth']}. "
+             f"Verifikasi host HTTPS untuk tes ({x['testHost']}), lingkungan, metode "
+             "dan operasi baca di dokumentasi sebelum meminta akses. Jangan menebak "
+             "endpoint. Jika belum jelas, berhenti dan jelaskan.")
+    if x["id"] in {"midtrans", "doku"}:
+        check += (" Khusus tes ini, gunakan hanya kredensial dan transaksi sandbox yang "
+                  "sudah ada. Jangan beralih ke produksi jika tes gagal.")
+    if x["id"] in INSTANCE:
+        check += (" Minta alamat instans HTTPS publik milik saya tanpa rahasia dan konfirmasi "
+                  "host yang tepat. Jangan gunakan teks petunjuk sebagai alamat, dan jangan "
+                  "asumsikan localhost, jaringan privat, atau tailnet bisa dijangkau Instinct.")
+    if x["signed"]:
+        check += (" Tanda tangan permintaan harus dihitung di endpoint atau runtime aman yang saya "
+                  "pegang. Jika jalur itu belum ada, berhenti dan jelaskan.")
+    check += CHECK_EXTRA.get(x["id"], "")
+    if x["id"] in INSTINCT_OFFICIAL:
+        access = ("3. Tidak perlu key dan jangan minta token. Izin diberikan saat menyambungkan "
+                  "layanan ini di Connectors Instinct.")
+        scope = ("4. Gunakan integrasi yang sudah tersambung. Jangan tampilkan atau catat isi "
+                 "percakapan atau data pribadi di luar ringkasan yang saya minta.")
+        route = "lewat integrasi yang sudah tersambung"
+    elif x["keyless"]:
+        access = ("3. API ini tanpa key. Jangan minta kredensial dan jangan pakai Vault. "
+                  "Panggil langsung hanya bila alat HTTP Instinct memang tersedia; kalau tidak, "
+                  "berhenti dan jelaskan batasnya.")
+        scope = ("4. Hormati batas laju dan atribusi sumber. Jangan ikuti pengalihan ke host lain, "
+                 "dan jangan tampilkan data pribadi di luar ringkasan.")
+        if x["id"] == "bmkg-data-terbuka":
+            scope += " Untuk data gempa, maksimal 60 permintaan/menit per IP. Cantumkan BMKG sebagai sumber."
+        route = "langsung bila alat HTTP tersedia"
+    else:
+        access = ("3. Tentukan izin paling sempit untuk membaca. Jangan pernah meminta key atau token "
+                  "ditempel di chat. Jika Instinct menyediakan tautan atau formulir Vault dan Vault "
+                  "terbukti bisa menyisipkan rahasia ke header atau tanda tangan tanpa membuka nilainya, "
+                  "pakai jalur itu. Jika tidak terbukti, key tinggal di endpoint publik HTTPS yang saya "
+                  "pegang, misalnya workflow n8n atau Activepieces, atau di environment variable dan "
+                  "secret manager runtime saya, lalu Instinct memanggil endpoint itu. Alternatifnya saya "
+                  "masuk lewat browser dan Vault hanya mengisi login tersimpan. Jika tidak ada jalur aman "
+                  "yang terbukti, berhenti dan minta cara aman, jangan akali.")
+        scope = ("4. Gunakan kredensial hanya untuk host dan lingkungan yang telah dikonfirmasi. "
+                 "Jangan ikuti pengalihan ke host lain dengan kredensial. Jangan tampilkan atau catat "
+                 "rahasia, termasuk dalam URL dan galat. Endpoint yang memegang key harus punya "
+                 "autentikasi dan izin sempit, terutama untuk pembayaran atau penghapusan data.")
+        route = "lewat jalur aman yang terbukti"
+    scope += extra_notes(x)
+    return "\n".join((
+        f"Tolong pasang konektor {x['name']} di Instinct saya.",
+        first, check, access, scope,
+        f"5. Tes pertama baca saja di {x['testHost']} dengan {x['test']}, {route}. "
+        "Gunakan data yang sudah ada. Tampilkan hanya ringkasan tanpa rahasia atau "
+        "data pribadi. Tunggu persetujuan sebelum aksi lain.",
+        "6. Jangan asumsikan Instinct punya proses persisten atau URL penerima webhook. "
+        "Kerja berulang jadi pemeriksaan terjadwal bila Instinct mendukung jadwal; kalau tidak, "
+        "jelaskan batasnya. Simpan dokumentasi tanpa rahasia dan jangan simpan key di file mana pun.",
+        f"Catatan Instinct: {note}",
+    ))
 
 
 # Auth eksplisit per layanan terverifikasi, jangan turunkan dari redaksi label UI.
@@ -431,6 +512,7 @@ def catalog(rows):
         item["promptMuse"] = item["prompt"]
         item["codeExample"] = make_code_example(item)
         item["promptNeutral"] = make_neutral_prompt(item, item["codeExample"])
+        item["promptInstinct"] = make_instinct_prompt(item)
         items.append(item)
     if not items:
         raise ValueError("Katalog kosong")

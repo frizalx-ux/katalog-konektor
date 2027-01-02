@@ -81,6 +81,40 @@ class TestCatalog(unittest.TestCase):
         self.assertIn("promptNeutral",self.tpl)
         self.assertNotIn("$('q').focus",self.tpl)
 
+
+    def test_instinct_mode(self):
+        self.assertEqual(set(b.INSTINCT_NOTES), set(self.lookup))
+        for x in self.items:
+            p = x["promptInstinct"]
+            self.assertIn("Instinct", p)
+            self.assertIn("Catatan Instinct:", p)
+            self.assertNotIn("Settings > Connectors", p)
+            self.assertNotIn("\u2014", p)
+            self.assertNotIn("\u2013", p)
+            if x["reviewOnly"]:
+                self.assertIn("Jangan aktifkan", p)
+                self.assertNotIn("gunakan itu saja", p)
+            else:
+                self.assertIn(x["docs"], p)
+                self.assertIn(x["test"], p)
+                self.assertIn("tes pertama baca saja", p.lower())
+            if x["id"] in b.INSTINCT_OFFICIAL:
+                self.assertIn("Connectors Instinct", p)
+                self.assertIn("jangan minta token", p.lower())
+            elif x["keyless"] and not x["reviewOnly"]:
+                self.assertIn("tanpa key", p.lower())
+                self.assertIn("alat HTTP", p)
+            elif not x["reviewOnly"]:
+                self.assertIn("Jangan pernah meminta key", p)
+                self.assertIn("Vault", p)
+                self.assertIn("endpoint publik HTTPS", p)
+                self.assertIn("secret manager", p)
+                self.assertIn("berhenti dan minta cara aman", p)
+        self.assertIn("data-mode=\"Instinct\"", self.tpl)
+        self.assertIn("promptInstinct", self.tpl)
+        self.assertIn("INSTINCT_OFFICIAL", self.tpl)
+        self.assertIn("mode==='Instinct'&&tab==='code'", self.tpl)
+
     def run_example(self, slug, payload=b'{}', config=None, exc=None):
         """Jalankan contoh dari snapshot lokal. Cegah semua koneksi jaringan."""
         code = self.lookup[slug]["codeExample"]
@@ -281,7 +315,7 @@ class TestCatalog(unittest.TestCase):
             root = Path(folder)
             project = root / "katalog"
             project.mkdir()
-            for file in ("build.py", "template.html"):
+            for file in ("build.py", "template.html", "instinct-notes.json"):
                 (project / file).write_bytes((b.ROOT / file).read_bytes())
             subprocess.run([sys.executable, str(project / "build.py")], cwd=root,
                            check=True, capture_output=True)
